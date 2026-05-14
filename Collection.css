@@ -1,0 +1,99 @@
+/* --- GLOBAL RESET & THEME --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    min-height: 100vh;
+    font-family: sans-serif;
+    background-color: #141414; 
+    background-image: url('yeule2.gif');
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed; 
+}
+
+/* The main outer wrapper */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    /* Reduced horizontal padding to prevent pushing content off-center */
+    padding: 2em 0; 
+    background: transparent; 
+}
+
+/* --- CONSTRUCTION SECTION --- */
+/* This handles the vertical and horizontal centering on the page */
+.construction-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1; /* Takes up remaining space to center vertically */
+    width: 100%;
+}
+
+/* --- THE CENTERING BOX LAYER --- */
+.construction-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    gap: 30px; /* Increased gap for better breathing room */
+    width: 100%;
+    max-width: 600px;
+}
+
+/* --- IMAGE STYLING --- */
+.construction-link {
+    display: block;
+    margin: 0 auto; /* Hard-centers the block in its container */
+    text-decoration: none;
+}
+
+.construction-link img {
+    /* SIZE: Increased to 320px for a more "main attraction" feel */
+    width: 320px; 
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: grayscale(100%);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* Hover effects */
+.construction-link img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.08); 
+}
+
+/* --- TYPOGRAPHY --- */
+.main-heading {
+    font-size: 3rem; /* Slightly larger to match the bigger image */
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #cfcad6; 
+    text-shadow: 0px 0px 15px rgba(207, 199, 218, 0.4); 
+}
+
+.sub-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #ffffff; 
+    max-width: 80%; /* Keeps text from getting too wide */
+}
+
+.sub-text span {
+    display: block;
+    margin-top: 15px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: #a9a9a9;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}

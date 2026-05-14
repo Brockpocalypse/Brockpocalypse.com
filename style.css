@@ -1,0 +1,356 @@
+/* --- GLOBAL STYLES --- */
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, .container {
+    min-height: 100vh;
+    background-color: #141414;
+    /* ADD YOUR IMAGE BACKGROUND HERE */
+    background-image: url('BACKGROUND.jpg');
+    /* FIXES: These rules stop the repetition and scale the GIF to fit the full screen */
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed; /* Keeps the GIF locked static in place */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 2em 5em;
+}
+
+/* --- SECTIONS & COLUMNS --- */
+header {
+    height: 100px;
+    background-color: #8733fc;
+    border-radius: 2em;
+}
+
+footer {
+    height: 100px;
+    border-radius: 2em;
+    background-color: rgb(59,49,245);
+}
+
+section {
+    display: flex;
+    gap: 1em;
+    min-height: 400px;
+}
+
+/* TOP ROW FLEX BASE */
+.col-left {
+    flex: 1;
+    background-color: #f93131;
+    border-radius: 2em;
+}
+
+.col-right {
+    flex: 3.2; /* Adjusted slightly to line up with gap values precisely */
+    background-color: #fb9510;
+    border-radius: 2em;
+    display: flex;
+    gap: 20px;
+    padding: 2em;
+    align-items: flex-start;
+}
+
+/* --- BOTTOM ROW SYMMETRY CONTAINER LAYOUT --- */
+.second-row-layout {
+    display: flex;
+    gap: 1em;
+    width: 100%;
+}
+
+/* Column Left: Favorites (Matches Red Nav Box Width) */
+.favorites-box {
+    flex: 1;
+    background-color: #f93131; /* Matches nav column red style */
+    border-radius: 2em;
+    padding: 1.5em;
+    color: white;
+    font-family: sans-serif;
+}
+
+/* Column Middle: Obsession & Purchase Container (Matches Top Orange Width) */
+.middle-content-box {
+    flex: 3.2;
+    background-color: #fb9510; /* Matches top main backdrop orange style */
+    border-radius: 2em;
+    display: flex;
+    gap: 20px;
+    padding: 2em;
+    align-items: flex-start;
+}
+
+/* Column Right: Poll (Matches Right Edge Bounds Container Sizing) */
+.poll-box-container {
+    flex: 1;
+    background-color: #8733fc; /* Matches your accent colors header purple style */
+    border-radius: 2em;
+    padding: 1.5em;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- SIDE NAV --- */
+.col-left ul {
+    list-style: none;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+
+.col-left a {
+    text-decoration: none;
+    color: white;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.col-left a:hover {
+    opacity: 0.7;
+    padding-left: 10px;
+}
+
+/* --- BOX 1: ABOUT ME CARD --- */
+.about-card {
+    background: #2a2a2a; 
+    border-radius: 1.5em;
+    padding: 1.5em;
+    flex: 2.5; 
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.about-content {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.profile-pic {
+    width: 90px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.profile-pic img {
+    width: 85px;  
+    height: 85px;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: grayscale(100%); 
+    transition: 0.4s ease;
+}
+
+.profile-pic img:hover { filter: grayscale(0%); }
+
+.id-stats {
+    margin-top: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #a9a9a9; 
+}
+
+.imood-link {
+    margin-top: 10px;
+    border-top: 1px dashed #444; 
+    padding-top: 8px;
+}
+
+.feeling-label {
+    display: block; 
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.6rem;
+    font-weight: bold;
+    color: #8733fc; 
+}
+
+.imood-link img {
+    width: 60px;
+    height: auto;
+    filter: none !important;
+}
+
+.about-text {
+    flex: 1;
+    max-height: 200px; 
+    overflow-y: auto;  
+    padding-right: 10px;
+}
+
+.about-text::-webkit-scrollbar, .obsession-text::-webkit-scrollbar { width: 4px; }
+.about-text::-webkit-scrollbar-thumb, .obsession-text::-webkit-scrollbar-thumb { background: #8733fc; border-radius: 10px; }
+
+.stats-list { list-style: none; }
+.stats-list li { margin-bottom: 5px; font-size: 0.9rem; line-height: 1.4; color: #e0e0e0; }
+.stats-list strong { color: #8733fc; }
+
+/* --- BOX 2: FIND ME CARD --- */
+.find-me-card {
+    background: #2a2a2a; 
+    border-radius: 1.5em;
+    padding: 1.5em;
+    flex: 1; 
+    min-width: 140px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.find-me-card h3 {
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+    color: #8733fc;
+    text-transform: uppercase;
+}
+
+.social-links { list-style: none; }
+.social-links li { margin-bottom: 10px; }
+.social-links a { color: #e0e0e0; text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+.social-links a:hover { color: #8733fc; padding-left: 5px; }
+
+/* --- BOX 3: MY CURRENT OBSESSION CARD --- */
+.obsession-card {
+    background: #2a2a2a;
+    border-radius: 1.5em;
+    padding: 1.5em;
+    flex: 2.5; 
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.obsession-card h3 {
+    font-size: 1.1rem;
+    color: #8733fc;
+}
+
+.obsession-text {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+
+/* --- BOX 4: RECENTLY PURCHASED CARD --- */
+.purchased-card {
+    background: #2a2a2a; 
+    border-radius: 1.5em;
+    padding: 1.5em;
+    flex: 1; 
+    min-width: 160px;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.purchased-card h3 {
+    font-size: 0.8rem;
+    color: #8733fc;
+    text-transform: uppercase;
+}
+
+.purchased-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.purchased-img img {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    filter: grayscale(100%);
+    transition: 0.4s ease;
+    display: block;
+}
+
+.purchased-img img:hover {
+    filter: grayscale(0%);
+}
+
+.purchased-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-title {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #e0e0e0;
+}
+
+.card-series {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    color: #a9a9a9;
+}
+
+/* --- INNER CARD HEADERS STYLING --- */
+.favorites-box h3, .poll-box-container h3 {
+    font-size: 0.9rem;
+    color: #8733fc;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.favorites-section {
+    margin-bottom: 15px;
+}
+
+.favorites-section h4 {
+    font-size: 0.8rem;
+    color: #fb9510; /* Orange subtitles inside favorites card */
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.fav-list {
+    list-style: none;
+}
+
+.fav-list li {
+    font-size: 0.85rem;
+    color: #e0e0e0;
+    margin-bottom: 3px;
+}
+
+/* --- CONTAINER SECOND RESET --- */
+.container.second {
+    padding: 0; /* Cleans double-padding nesting bugs */
+}
+
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 1024px) {
+    .container { padding: 1em 2em; }
+    .col-right, .second-row-layout, .middle-content-box { flex-direction: row; } 
+}

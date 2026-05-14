@@ -1,0 +1,110 @@
+/* --- GLOBAL RESET & THEME --- */
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: sans-serif;
+    background-color: #141414; /* Fallback dark color while your GIF loads */
+    
+    /* ADD YOUR GIF BACKGROUND HERE */
+    background-image: url('chainsaw.gif');
+    
+    /* FIXES: These rules stop the repetition and scale the GIF to fit the full screen */
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed; /* Keeps the GIF locked static in place */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 2em 5em;
+    background: transparent; /* Ensures the container box does not block your background image */
+}
+
+/* --- HEADER --- */
+header {
+    height: 100px;
+    flex-shrink: 0;
+}
+
+/* Flex layout centering mechanism */
+.construction-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    width: 100%;
+}
+
+/* --- THE CENTERING BOX LAYER --- */
+.construction-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* --- IMAGE SIZE TWEAKS & POSITIONING --- */
+.construction-link {
+    display: flex;
+    flex-shrink: 0;
+    /* THE FIX: Scoots the image left by your exact preferred offset */
+    position: relative;
+    left: 20px; 
+}
+
+.construction-link img {
+    width: 165px; /* SHRUNK SCALE: Sized down correctly */
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    transition: 0.4s ease;
+    
+    /* THE FIX: Scoots the image left by your exact preferred offset */
+    position: relative;
+    left: -50px; 
+}
+
+/* Reveals glowing saturation colors on pointer interaction */
+.construction-link img:hover {
+    filter: grayscale(0%);
+    /* FIXED: Removed translate() entirely so it scales directly in place without moving */
+    transform: scale(1.05); 
+}
+
+/* --- HIGH CONTRAST TYPOGRAPHY --- */
+.main-heading {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #cfcad6; /* Bright signature purple accent */
+    text-shadow: 0px 0px 10px rgba(207, 199, 218, 0.4); /* Glow effect over dark tones */
+}
+
+.sub-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ffffff; /* Crisp high-contrast white text */
+    font-weight: 500;
+}
+
+/* Accent sub-label link hint text color properties */
+.sub-text span {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: #a9a9a9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
